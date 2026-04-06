@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Hub Pro",
+  "version": "1.0",
+  "description": "A powerful toolkit for AI users and Content Creators. Save prompts and generate YouTube metadata.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Hub Pro</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="light-mode">
+  <div class="container">
+    <header>
+      <div class="logo-section">
+        <div class="logo-icon">AI</div>
+        <h1>Prompt Hub <span>Pro</span></h1>
+      </div>
+      <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode">
+        <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="moon-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="prompts">Prompts</button>
+      <button class="tab-btn" data-tab="youtube">YouTube</button>
+      <button class="tab-btn" data-tab="quick">Quick Tools</button>
+    </nav>
+
+    <main class="content">
+      <!-- Prompts Tab -->
+      <section id="prompts" class="tab-content active">
+        <div class="search-bar">
+          <input type="text" id="prompt-search" placeholder="Search prompts or tags...">
+          <button id="add-prompt-btn" class="primary-btn">+ Add New</button>
+        </div>
+        <div id="prompts-list" class="cards-container">
+          <!-- Prompts will be loaded here -->
+        </div>
+      </section>
+
+      <!-- YouTube Tab -->
+      <section id="youtube" class="tab-content">
+        <div class="tool-card">
+          <h3>YouTube Helper</h3>
+          <div class="input-group">
+            <label for="yt-topic">Video Topic</label>
+            <input type="text" id="yt-topic" placeholder="Enter video topic (e.g. Chrome Extension Tutorial)">
+          </div>
+          <div class="button-row">
+            <button id="gen-title" class="secondary-btn">Gen Title</button>
+            <button id="gen-desc" class="secondary-btn">Gen Description</button>
+            <button id="gen-tags" class="secondary-btn">Gen Tags</button>
+          </div>
+          <div class="result-area">
+            <label>Output:</label>
+            <textarea id="yt-result" readonly placeholder="Result will appear here..."></textarea>
+            <button id="copy-yt-btn" class="text-btn">Copy Result</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Tools Tab -->
+      <section id="quick" class="tab-content">
+        <div class="quick-links">
+          <button class="link-card" id="open-chatgpt">
+            <div class="link-icon gpt"></div>
+            <span>ChatGPT</span>
+          </button>
+          <button class="link-card" id="open-gemini">
+            <div class="link-icon gemini"></div>
+            <span>Gemini AI</span>
+          </button>
+          <button class="link-card" id="open-youtube">
+            <div class="link-icon yt"></div>
+            <span>YouTube</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal for Adding/Editing Prompts -->
+    <div id="prompt-modal" class="modal hidden">
+      <div class="modal-content">
+        <h2 id="modal-title">Add New Prompt</h2>
+        <div class="input-group">
+          <label>Title</label>
+          <input type="text" id="prompt-title-input" placeholder="e.g. Email Fixer">
+        </div>
+        <div class="input-group">
+          <label>Tags (comma separated)</label>
+          <input type="text" id="prompt-tags-input" placeholder="e.g. writing, editing">
+        </div>
+        <div class="input-group">
+          <label>Prompt Text</label>
+          <textarea id="prompt-text-input" placeholder="Enter your prompt here..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button id="cancel-modal" class="text-btn">Cancel</button>
+          <button id="save-prompt-btn" class="primary-btn">Save Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
